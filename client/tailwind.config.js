@@ -1,14 +1,15 @@
 module.exports = {
+  darkMode: 'class',
   content: [
     "./src/**/*.{js,jsx}",
   ],
   theme: {
     extend: {
       colors: {
-        primary: '#3b82f6',
-        'primary-dark': '#1e40af',
-        secondary: '#10b981',
-        accent: '#f59e0b',
+        primary: '#2e3192',       // Deep Royal Indigo (Heritage/Trust)
+        'primary-dark': '#1a1c5b',
+        secondary: '#ff9933',     // Indian Saffron (Energy/Growth)
+        accent: '#facc15',        // Marigold Yellow (Prosperity/Creativity)
         danger: '#ef4444',
       },
       fontFamily: {
@@ -16,5 +17,7 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
 };

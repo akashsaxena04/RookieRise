@@ -6,8 +6,8 @@ import './AuthPage.css';
 function LoginPage() {
   const navigate = useNavigate();
   const { login, loading, error, clearError } = useAuth();
-  const [email, setEmail] = useState('john@example.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [localError, setLocalError] = useState('');
 
   useEffect(() => {
@@ -31,12 +31,25 @@ function LoginPage() {
     }
   };
 
+  const handleDemoLogin = async (demoEmail, demoPassword) => {
+    setLocalError('');
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    
+    const result = await login(demoEmail, demoPassword);
+    if (result.success) {
+      navigate('/jobs');
+    } else {
+      setLocalError(result.error || 'Login failed');
+    }
+  };
+
   return (
-    <div className="auth-page">
-      <div className="auth-container">
-        <div className="auth-form-wrapper">
-          <h1>Sign In to RookieRise</h1>
-          <p className="auth-subtitle">Welcome back! Let's find you an amazing opportunity.</p>
+    <div className="auth-page dark:bg-slate-900 transition-colors duration-300 min-h-screen">
+      <div className="auth-container dark:bg-slate-800 dark:border-slate-700">
+        <div className="auth-form-wrapper dark:bg-slate-800">
+          <h1 className="dark:text-white">Sign In to RookieRise</h1>
+          <p className="auth-subtitle dark:text-slate-400">Welcome back! Let's find you an amazing opportunity.</p>
 
           {(error || localError) && (
             <div className="error-message">
@@ -46,7 +59,7 @@ function LoginPage() {
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">
-              <label htmlFor="email">Email Address</label>
+              <label htmlFor="email" className="dark:text-slate-300">Email Address</label>
               <input
                 type="email"
                 id="email"
@@ -54,11 +67,12 @@ function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
                 disabled={loading}
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password" className="dark:text-slate-300">Password</label>
               <input
                 type="password"
                 id="password"
@@ -66,22 +80,37 @@ function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
                 disabled={loading}
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <button
               type="submit"
-              className="btn-submit"
+              className="btn-submit dark:bg-primary dark:hover:bg-primary-dark"
               disabled={loading}
             >
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 
-          <div className="demo-credentials">
-            <p><strong>Demo Credentials:</strong></p>
-            <p>Rookie: john@example.com / password123</p>
-            <p>Recruiter: recruiter@tech.com / password123</p>
+          <div className="mt-6 pt-6 border-t border-slate-100 dark:border-slate-700 flex flex-col gap-3">
+             <p className="text-center text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Quick Demo Access</p>
+             <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin('john@example.com', 'password123')}
+                  className="flex-1 py-2.5 bg-blue-50/50 hover:bg-blue-100 text-primary font-bold rounded-xl transition-colors text-sm border border-blue-100/50 dark:bg-primary/20 dark:hover:bg-primary/30 dark:text-blue-300 dark:border-primary/30"
+                >
+                  Rookie Demo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin('recruiter@tech.com', 'password123')}
+                  className="flex-1 py-2.5 bg-indigo-50/50 hover:bg-indigo-100 text-indigo-700 font-bold rounded-xl transition-colors text-sm border border-indigo-100/50 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/60 dark:text-indigo-300 dark:border-indigo-800/50"
+                >
+                  Recruiter Demo
+                </button>
+             </div>
           </div>
 
           <p className="auth-footer">

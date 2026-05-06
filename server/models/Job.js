@@ -12,7 +12,8 @@ const jobSchema = new mongoose.Schema({
     experience: { type: String },
     deadline: { type: Date },
     postedDate: { type: Date, default: Date.now },
-    status: { type: String, enum: ['open', 'closed'], default: 'open' }
+    status: { type: String, enum: ['open', 'closed'], default: 'open' },
+    embedding: { type: [Number], default: [] } // NEW: Vector embedding for Semantic Matchmaking
 }, { timestamps: true });
 
 module.exports = mongoose.model('Job', jobSchema);

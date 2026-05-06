@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const AIService = require('../services/aiService');
 
 exports.getUserProfile = async (req, res) => {
     try {
@@ -58,6 +59,16 @@ exports.updateUserProfile = async (req, res) => {
             const bcrypt = require('bcryptjs');
             const salt = await bcrypt.genSalt(10);
             user.password = await bcrypt.hash(req.body.password, salt);
+        }
+
+        // Generate embedding for rookie
+        if (user.type === 'rookie') {
+            const profileText = `
+                Bio: ${user.bio || ''}
+                Skills: ${(user.skills || []).join(', ')}
+                Experience: ${user.experience || ''}
+            `.trim();
+            user.embedding = await AIService.generateEmbedding(profileText);
         }
 
         await user.save();

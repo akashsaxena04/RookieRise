@@ -72,11 +72,11 @@ function RegisterPage() {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-container">
-        <div className="auth-form-wrapper">
-          <h1>Join RookieRise</h1>
-          <p className="auth-subtitle">Start your career journey today</p>
+    <div className="auth-page dark:bg-slate-900 transition-colors duration-300 min-h-screen">
+      <div className="auth-container dark:bg-slate-800 dark:border-slate-700">
+        <div className="auth-form-wrapper dark:bg-slate-800">
+          <h1 className="dark:text-white">Join RookieRise</h1>
+          <p className="auth-subtitle dark:text-slate-400">Start your career journey today</p>
 
           {(error || localError) && (
             <div className="error-message">
@@ -92,13 +92,14 @@ function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">
-              <label htmlFor="type">Account Type</label>
+              <label htmlFor="type" className="dark:text-slate-300">Account Type</label>
               <select
                 id="type"
                 name="type"
                 value={formData.type}
                 onChange={handleChange}
                 disabled={loading}
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               >
                 <option value="rookie">Rookie (Looking for jobs)</option>
                 <option value="recruiter">Recruiter (Hiring talent)</option>
@@ -106,7 +107,7 @@ function RegisterPage() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="name">Full Name *</label>
+              <label htmlFor="name" className="dark:text-slate-300">Full Name *</label>
               <input
                 type="text"
                 id="name"
@@ -116,11 +117,12 @@ function RegisterPage() {
                 placeholder="Enter your full name"
                 disabled={loading}
                 required
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="email">Email Address *</label>
+              <label htmlFor="email" className="dark:text-slate-300">Email Address *</label>
               <input
                 type="email"
                 id="email"
@@ -130,11 +132,12 @@ function RegisterPage() {
                 placeholder="Enter your email"
                 disabled={loading}
                 required
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="password">Password *</label>
+              <label htmlFor="password" className="dark:text-slate-300">Password *</label>
               <input
                 type="password"
                 id="password"
@@ -144,11 +147,12 @@ function RegisterPage() {
                 placeholder="At least 6 characters"
                 disabled={loading}
                 required
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="confirmPassword">Confirm Password *</label>
+              <label htmlFor="confirmPassword" className="dark:text-slate-300">Confirm Password *</label>
               <input
                 type="password"
                 id="confirmPassword"
@@ -158,12 +162,13 @@ function RegisterPage() {
                 placeholder="Confirm your password"
                 disabled={loading}
                 required
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             {formData.type === 'recruiter' && (
               <div className="form-group">
-                <label htmlFor="company">Company Name</label>
+                <label htmlFor="company" className="dark:text-slate-300">Company Name</label>
                 <input
                   type="text"
                   id="company"
@@ -172,12 +177,13 @@ function RegisterPage() {
                   onChange={handleChange}
                   placeholder="Your company name"
                   disabled={loading}
+                  className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
                 />
               </div>
             )}
 
             <div className="form-group">
-              <label htmlFor="location">Location</label>
+              <label htmlFor="location" className="dark:text-slate-300">Location</label>
               <input
                 type="text"
                 id="location"
@@ -186,11 +192,12 @@ function RegisterPage() {
                 onChange={handleChange}
                 placeholder="City, Country"
                 disabled={loading}
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="bio">Bio</label>
+              <label htmlFor="bio" className="dark:text-slate-300">Bio</label>
               <textarea
                 id="bio"
                 name="bio"
@@ -199,12 +206,13 @@ function RegisterPage() {
                 placeholder="Tell us about yourself"
                 disabled={loading}
                 rows="3"
+                className="dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:focus:border-primary"
               />
             </div>
 
             <button
               type="submit"
-              className="btn-submit"
+              className="btn-submit dark:bg-primary dark:hover:bg-primary-dark"
               disabled={loading}
             >
               {loading ? 'Creating account...' : 'Create Account'}

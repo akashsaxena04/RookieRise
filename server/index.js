@@ -12,11 +12,14 @@ const userRoutes = require('./routes/userRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const interviewRoutes = require('./routes/interviewRoutes'); // Added
+const parseRoutes = require('./routes/parseRoutes');
 
 const app = express();
 const server = http.createServer(app);
 const allowedOrigins = [
     "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002",
     "https://rookie-rise.vercel.app"
 ];
 
@@ -52,6 +55,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/interviews', interviewRoutes); // Added
+app.use('/api/parse', parseRoutes);
 
 // Socket.io Connection Logic
 io.on('connection', (socket) => {

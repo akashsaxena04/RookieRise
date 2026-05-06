@@ -1,4 +1,5 @@
 const Job = require('../models/Job');
+const AIService = require('../services/aiService');
 
 exports.getJobs = async (req, res) => {
     try {
@@ -43,19 +44,32 @@ exports.getJobs = async (req, res) => {
         if (req.query.userId && req.query.userId !== 'undefined') {
             const User = require('../models/User');
             const user = await User.findById(req.query.userId);
-            if (user && user.type === 'rookie' && user.skills && user.skills.length > 0) {
-                const userSkills = user.skills.map(s => s.toLowerCase());
-                processedJobs = jobs.map(job => {
-                    let matchCount = 0;
-                    if (job.requirements && job.requirements.length > 0) {
-                        job.requirements.forEach(reqSkill => {
-                            if (userSkills.includes(reqSkill.toLowerCase())) matchCount++;
-                        });
-                        const matchPercentage = Math.round((matchCount / job.requirements.length) * 100);
+            if (user && user.type === 'rookie') {
+                if (user.embedding && user.embedding.length > 0) {
+                    processedJobs = jobs.map(job => {
+                        let matchPercentage = 0;
+                        if (job.embedding && job.embedding.length > 0) {
+                            const similarity = AIService.cosineSimilarity(user.embedding, job.embedding);
+                            matchPercentage = Math.round(similarity * 100);
+                        }
                         return { ...job.toObject(), matchPercentage };
-                    }
-                    return { ...job.toObject(), matchPercentage: 0 };
-                });
+                    });
+                } else if (user.skills && user.skills.length > 0) {
+                    const userSkills = user.skills.map(s => s.toLowerCase());
+                    processedJobs = jobs.map(job => {
+                        let matchCount = 0;
+                        if (job.requirements && job.requirements.length > 0) {
+                            job.requirements.forEach(reqSkill => {
+                                if (userSkills.includes(reqSkill.toLowerCase())) matchCount++;
+                            });
+                            const matchPercentage = Math.round((matchCount / job.requirements.length) * 100);
+                            return { ...job.toObject(), matchPercentage };
+                        }
+                        return { ...job.toObject(), matchPercentage: 0 };
+                    });
+                } else {
+                     processedJobs = jobs.map(job => ({ ...job.toObject(), matchPercentage: 0 }));
+                }
             } else {
                  processedJobs = jobs.map(job => job.toObject());
             }
@@ -85,14 +99,21 @@ exports.getJobById = async (req, res) => {
         if (req.query.userId && req.query.userId !== 'undefined') {
             const User = require('../models/User');
             const user = await User.findById(req.query.userId);
-            if (user && user.type === 'rookie' && user.skills && user.skills.length > 0) {
-                const userSkills = user.skills.map(s => s.toLowerCase());
-                let matchCount = 0;
-                if (processedJob.requirements && processedJob.requirements.length > 0) {
-                    processedJob.requirements.forEach(reqSkill => {
-                        if (userSkills.includes(reqSkill.toLowerCase())) matchCount++;
-                    });
-                    processedJob.matchPercentage = Math.round((matchCount / processedJob.requirements.length) * 100);
+            if (user && user.type === 'rookie') {
+                if (user.embedding && user.embedding.length > 0 && processedJob.embedding && processedJob.embedding.length > 0) {
+                    const similarity = AIService.cosineSimilarity(user.embedding, processedJob.embedding);
+                    processedJob.matchPercentage = Math.round(similarity * 100);
+                } else if (user.skills && user.skills.length > 0) {
+                    const userSkills = user.skills.map(s => s.toLowerCase());
+                    let matchCount = 0;
+                    if (processedJob.requirements && processedJob.requirements.length > 0) {
+                        processedJob.requirements.forEach(reqSkill => {
+                            if (userSkills.includes(reqSkill.toLowerCase())) matchCount++;
+                        });
+                        processedJob.matchPercentage = Math.round((matchCount / processedJob.requirements.length) * 100);
+                    } else {
+                        processedJob.matchPercentage = 0;
+                    }
                 } else {
                     processedJob.matchPercentage = 0;
                 }
@@ -107,9 +128,17 @@ exports.getJobById = async (req, res) => {
 
 exports.createJob = async (req, res) => {
     try {
+        const jobText = `
+            Title: ${req.body.title || ''}
+            Description: ${req.body.description || ''}
+            Requirements: ${(req.body.requirements || []).join(', ')}
+        `.trim();
+        const embedding = await AIService.generateEmbedding(jobText);
+
         const job = await Job.create({
             ...req.body,
-            recruiterId: req.user._id
+            recruiterId: req.user._id,
+            embedding
         });
         res.status(201).json({ success: true, job });
     } catch (error) {
@@ -127,7 +156,14 @@ exports.updateJob = async (req, res) => {
             return res.status(401).json({ success: false, error: 'Not authorized' });
         }
 
-        const updatedJob = await Job.findByIdAndUpdate(req.params.id, req.body, { new: true });
+        const jobText = `
+            Title: ${req.body.title || job.title}
+            Description: ${req.body.description || job.description}
+            Requirements: ${(req.body.requirements || job.requirements || []).join(', ')}
+        `.trim();
+        const embedding = await AIService.generateEmbedding(jobText);
+
+        const updatedJob = await Job.findByIdAndUpdate(req.params.id, { ...req.body, embedding }, { new: true });
         res.json({ success: true, job: updatedJob });
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });

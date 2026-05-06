@@ -1,10 +1,13 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { JobsProvider } from './contexts/JobsContext';
 import { ApplicationsProvider } from './contexts/ApplicationsContext';
 import { ChatProvider } from './contexts/ChatContext';
+import { SocketProvider } from './contexts/SocketContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import { useAuth } from './contexts/AuthContext';
+import { AnimatePresence, motion } from 'framer-motion';
 
 // Lazy loaded Pages
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -30,85 +33,127 @@ function ProtectedRoute({ children }) {
   return isAuthenticated ? children : <Navigate to="/login" />;
 }
 
+// Page transition wrapper
+const pageVariants = {
+  initial: { opacity: 0, y: 15 },
+  in: { opacity: 1, y: 0 },
+  out: { opacity: 0, y: -15 }
+};
+
+const pageTransition = {
+  type: 'tween',
+  ease: 'easeInOut',
+  duration: 0.3
+};
+
+function PageWrapper({ children }) {
+  return (
+    <motion.div
+      initial="initial"
+      animate="in"
+      exit="out"
+      variants={pageVariants}
+      transition={pageTransition}
+      className="w-full h-full"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        {/* Public routes */}
+        <Route path="/login" element={<PageWrapper><LoginPage /></PageWrapper>} />
+        <Route path="/register" element={<PageWrapper><RegisterPage /></PageWrapper>} />
+        <Route path="/forgot-password" element={<PageWrapper><ForgotPasswordPage /></PageWrapper>} />
+        <Route path="/reset-password/:token" element={<PageWrapper><ResetPasswordPage /></PageWrapper>} />
+        <Route path="/" element={<MainLayout><PageWrapper><HomePage /></PageWrapper></MainLayout>} />
+        <Route path="/jobs" element={<MainLayout><PageWrapper><JobListingPage /></PageWrapper></MainLayout>} />
+        <Route path="/jobs/:jobId" element={<MainLayout><PageWrapper><JobDetailPage /></PageWrapper></MainLayout>} />
+
+        {/* Protected routes */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <PageWrapper><RookieDashboardPage /></PageWrapper>
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/recruiter-dashboard"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <PageWrapper><RecruiterDashboardPage /></PageWrapper>
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/post-job"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <PageWrapper><PostJobPage /></PageWrapper>
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/chat"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <PageWrapper><ChatPage /></PageWrapper>
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile/:userId"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <PageWrapper><ProfilePage /></PageWrapper>
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* 404 */}
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <JobsProvider>
-          <ApplicationsProvider>
-            <ChatProvider>
-              <ToastContainer position="top-right" autoClose={3000} />
-              <Suspense fallback={<div className="loading-spinner" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontSize: '1.2rem', color: '#6366f1' }}>Loading...</div>}>
-                <Routes>
-                  {/* Public routes */}
-                  <Route path="/login" element={<LoginPage />} />
-                  <Route path="/register" element={<RegisterPage />} />
-                  <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                  <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
-                  <Route path="/" element={<MainLayout><HomePage /></MainLayout>} />
-                  <Route path="/jobs" element={<MainLayout><JobListingPage /></MainLayout>} />
-                  <Route path="/jobs/:jobId" element={<MainLayout><JobDetailPage /></MainLayout>} />
-
-                  {/* Protected routes */}
-                  <Route
-                    path="/dashboard"
-                    element={
-                      <ProtectedRoute>
-                        <MainLayout>
-                          <RookieDashboardPage />
-                        </MainLayout>
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/recruiter-dashboard"
-                    element={
-                      <ProtectedRoute>
-                        <MainLayout>
-                          <RecruiterDashboardPage />
-                        </MainLayout>
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/post-job"
-                    element={
-                      <ProtectedRoute>
-                        <MainLayout>
-                          <PostJobPage />
-                        </MainLayout>
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/chat"
-                    element={
-                      <ProtectedRoute>
-                        <MainLayout>
-                          <ChatPage />
-                        </MainLayout>
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/profile/:userId"
-                    element={
-                      <ProtectedRoute>
-                        <MainLayout>
-                          <ProfilePage />
-                        </MainLayout>
-                      </ProtectedRoute>
-                    }
-                  />
-
-                  {/* 404 */}
-                  <Route path="*" element={<Navigate to="/" />} />
-                </Routes>
-              </Suspense>
-            </ChatProvider>
-          </ApplicationsProvider>
-        </JobsProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <JobsProvider>
+            <ApplicationsProvider>
+              <SocketProvider>
+                <ChatProvider>
+                  <ToastContainer position="top-right" autoClose={3000} />
+                  <Suspense fallback={<div className="loading-spinner" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontSize: '1.2rem', color: '#6366f1' }}>Loading...</div>}>
+                    <AnimatedRoutes />
+                  </Suspense>
+                </ChatProvider>
+              </SocketProvider>
+            </ApplicationsProvider>
+          </JobsProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </BrowserRouter>
   );
 }

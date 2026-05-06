@@ -18,6 +18,7 @@ RookieRise is a comprehensive, full-stack SaaS job matching platform that connec
 - **Direct Messaging:** Reach out to applicants seamlessly through the integrated chat system.
 
 ### Core Platform Features
+- **AI Semantic Matchmaking:** Uses an open-source NLP model (`Transformers.js`) running locally on the Node.js backend to generate mathematical vector embeddings for jobs and candidate profiles, utilizing cosine similarity to calculate highly accurate match percentages.
 - **Authentication & Security:** JWT-based authentication with secure password management.
 - **Modern UI/UX:** Fully responsive design built with Tailwind CSS, featuring subtle animations, premium UI components, and a robust Dark Mode.
 - **Real-Time Engine:** Powered by Socket.io for instantaneous chat and live notifications.
@@ -36,6 +37,7 @@ RookieRise is a comprehensive, full-stack SaaS job matching platform that connec
 **Backend (Server):**
 - Node.js & Express.js
 - MongoDB & Mongoose (Database)
+- Transformers.js (Local AI/NLP Embeddings)
 - Socket.io (WebSockets)
 - JWT (Authentication)
 - Nodemailer (Email notifications/invitations)

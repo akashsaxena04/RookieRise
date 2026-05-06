@@ -20,6 +20,7 @@ const userSchema = new mongoose.Schema({
   portfolio: { type: String },
   videoPitch: { type: String }, // NEW
   savedJobs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Job' }],
+  embedding: { type: [Number], default: [] }, // NEW: Vector embedding for Semantic Matchmaking
 
   // Recruiter specific
   company: { type: String },
