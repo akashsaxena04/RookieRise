@@ -1,8 +1,8 @@
-# 🚀 RookieRise
+#  RookieRise
 
 RookieRise is a comprehensive, full-stack SaaS job matching platform that connects entry-level job seekers (Rookies) with top-tier recruiters. Built with the MERN stack, the application provides a seamless, real-time experience for job browsing, application tracking, and recruiter-candidate communication.
 
-## ✨ Features
+##  Features
 
 ### For Rookies (Job Seekers)
 - **Public Job Board:** Browse and search for jobs without needing an account.
