@@ -9,15 +9,16 @@ const {
   verifyResetOtp,
   resetPasswordWithOtp,
 } = require('../controllers/authController');
+const { authLimiter } = require('../middlewares/rateLimitMiddleware');
 
-router.post('/register', register);
-router.post('/login', login);
-router.post('/forgot-password', forgotPassword);
-router.post('/reset-password/:token', resetPassword);
+router.post('/register', authLimiter, register);
+router.post('/login', authLimiter, login);
+router.post('/forgot-password', authLimiter, forgotPassword);
+router.post('/reset-password/:token', authLimiter, resetPassword);
 
 // OTP-based password reset (Gmail SMTP)
-router.post('/forgot-password-otp', sendForgotPasswordOtp);
-router.post('/verify-reset-otp', verifyResetOtp);
-router.post('/reset-password-otp', resetPasswordWithOtp);
+router.post('/forgot-password-otp', authLimiter, sendForgotPasswordOtp);
+router.post('/verify-reset-otp', authLimiter, verifyResetOtp);
+router.post('/reset-password-otp', authLimiter, resetPasswordWithOtp);
 
 module.exports = router;

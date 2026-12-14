@@ -6,9 +6,10 @@ const {
   replyToExperience,
 } = require('../controllers/experienceController');
 const { protect } = require('../middlewares/authMiddleware');
+const { writeLimiter } = require('../middlewares/rateLimitMiddleware');
 
 router.get('/', getExperiences);
-router.post('/', protect, createExperience);
-router.patch('/:id/reply', protect, replyToExperience);
+router.post('/', writeLimiter, protect, createExperience);
+router.patch('/:id/reply', writeLimiter, protect, replyToExperience);
 
 module.exports = router;

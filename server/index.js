@@ -18,8 +18,10 @@ const parseRoutes = require('./routes/parseRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const experienceRoutes = require('./routes/experienceRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const { apiLimiter } = require('./middlewares/rateLimitMiddleware');
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 const allowedOrigins = [
     "http://localhost:3000",
@@ -41,6 +43,7 @@ app.use(cors({
     credentials: true,
 }));
 app.use(express.json());
+app.use('/api', apiLimiter);
 
 // Pass io to routes via req
 app.use((req, res, next) => {
