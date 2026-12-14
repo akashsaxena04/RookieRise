@@ -1,5 +1,3 @@
-const { pipeline } = require('@xenova/transformers');
-
 class AIService {
     static task = 'feature-extraction';
     static model = 'Xenova/all-MiniLM-L6-v2';
@@ -7,6 +5,7 @@ class AIService {
 
     static async getInstance(progress_callback = null) {
         if (this.instance === null) {
+            const { pipeline } = await import('@xenova/transformers');
             this.instance = await pipeline(this.task, this.model, { progress_callback });
         }
         return this.instance;
