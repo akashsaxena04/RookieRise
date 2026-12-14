@@ -85,6 +85,42 @@ export function AuthProvider({ children }) {
       }
   }, []);
 
+  const sendResetOtp = useCallback(async (email) => {
+      setLoading(true);
+      setError(null);
+      try {
+          return await authAPI.sendResetOtp(email);
+      } catch (err) {
+          return { success: false, error: 'Failed to send OTP' };
+      } finally {
+          setLoading(false);
+      }
+  }, []);
+
+  const verifyResetOtp = useCallback(async (email, otp) => {
+      setLoading(true);
+      setError(null);
+      try {
+          return await authAPI.verifyResetOtp(email, otp);
+      } catch (err) {
+          return { success: false, error: 'Invalid OTP' };
+      } finally {
+          setLoading(false);
+      }
+  }, []);
+
+  const resetPasswordWithOtp = useCallback(async (email, otp, password) => {
+      setLoading(true);
+      setError(null);
+      try {
+          return await authAPI.resetPasswordWithOtp(email, otp, password);
+      } catch (err) {
+          return { success: false, error: 'Failed to reset password' };
+      } finally {
+          setLoading(false);
+      }
+  }, []);
+
   const toggleSaveJob = useCallback(async (jobId) => {
       if (!user) return { success: false, error: 'Not logged in' };
       try {
@@ -118,6 +154,9 @@ export function AuthProvider({ children }) {
     register,
     forgotPassword,
     resetPassword,
+    sendResetOtp,
+    verifyResetOtp,
+    resetPasswordWithOtp,
     toggleSaveJob,
     logout,
     clearError,

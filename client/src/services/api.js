@@ -74,6 +74,30 @@ export const authAPI = {
         } catch (error) {
             return { success: false, error: error.response?.data?.message || 'Failed' };
         }
+    },
+    sendResetOtp: async (email) => {
+        try {
+            const data = await API.post('/auth/forgot-password-otp', { email });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.message || 'Failed to send OTP' };
+        }
+    },
+    verifyResetOtp: async (email, otp) => {
+        try {
+            const data = await API.post('/auth/verify-reset-otp', { email, otp });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.message || 'Invalid OTP' };
+        }
+    },
+    resetPasswordWithOtp: async (email, otp, password) => {
+        try {
+            const data = await API.post('/auth/reset-password-otp', { email, otp, password });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.message || 'Failed to reset password' };
+        }
     }
 };
 
@@ -312,6 +336,91 @@ export const notificationsAPI = {
             return data;
         } catch (error) {
              return { success: false, error: error.message };
+        }
+    }
+};
+
+export const parseAPI = {
+    parseResume: async (file) => {
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            // Use the base API instance but override Content-Type for file upload
+            const data = await API.post('/parse/resume', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+            });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.error || 'Failed to parse resume.' };
+        }
+    }
+};
+
+export const reportsAPI = {
+    createReport: async (reportData) => {
+        try {
+            const data = await API.post('/reports', reportData);
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.error || error.message };
+        }
+    },
+    getJobReportCount: async (jobId) => {
+        try {
+            const data = await API.get(`/reports/job/${jobId}`);
+            return data;
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    }
+};
+
+export const experiencesAPI = {
+    getExperiences: async (filters = {}) => {
+        try {
+            const params = new URLSearchParams(filters).toString();
+            const data = await API.get(`/experiences?${params}`);
+            return data;
+        } catch (error) {
+            return { success: false, error: error.message };
+        }
+    },
+    createExperience: async (payload) => {
+        try {
+            const data = await API.post('/experiences', payload);
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.error || error.message };
+        }
+    },
+    replyToExperience: async (experienceId, recruiterReply) => {
+        try {
+            const data = await API.patch(`/experiences/${experienceId}/reply`, { recruiterReply });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.error || error.message };
+        }
+    }
+};
+
+export const aiAPI = {
+    draftPitch: async (jobId) => {
+        try {
+            const data = await API.post('/ai/draft-pitch', { jobId });
+            return data;
+        } catch (error) {
+            return { success: false, error: error.response?.data?.error || error.message };
+        }
+    },
+    chatAssistant: async (message, history = []) => {
+        try {
+            const data = await API.post('/ai/chat', { message, history });
+            return data;
+        } catch (error) {
+            return { success: false, fallback: true, error: error.response?.data?.error || error.message };
         }
     }
 };

@@ -33,7 +33,11 @@ const userSchema = new mongoose.Schema({
 
   // Password Reset
   resetPasswordToken: String,
-  resetPasswordExpire: Date
+  resetPasswordExpire: Date,
+  resetOtpHash: String,
+  resetOtpExpire: Date,
+  resetOtpAttempts: { type: Number, default: 0 },
+  resetOtpLastSentAt: Date
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);

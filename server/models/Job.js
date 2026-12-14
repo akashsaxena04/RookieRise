@@ -13,7 +13,16 @@ const jobSchema = new mongoose.Schema({
     deadline: { type: Date },
     postedDate: { type: Date, default: Date.now },
     status: { type: String, enum: ['open', 'closed'], default: 'open' },
-    embedding: { type: [Number], default: [] } // NEW: Vector embedding for Semantic Matchmaking
+    embedding: { type: [Number], default: [] }, // NEW: Vector embedding for Semantic Matchmaking
+    riskAssessment: {
+        score: { type: Number, default: 0 },
+        severity: { type: String, enum: ['low', 'medium', 'high', 'critical'], default: 'low' },
+        decision: { type: String, default: 'approved' },
+        reasons: { type: [String], default: [] },
+        checks: { type: [mongoose.Schema.Types.Mixed], default: [] },
+        ruleSetVersion: { type: String, default: '1.0.0' },
+        checkedAt: { type: Date }
+    }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Job', jobSchema);

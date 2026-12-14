@@ -18,8 +18,8 @@ export function JobsProvider({ children }) {
       const result = await jobsAPI.getJobs(filters);
       if (result.success !== false) { // Backend could just return data direct or { success: true, ... }
         setJobs(result.jobs || result); 
-        setTotalPages(result.totalPages || 1);
-        setCurrentPage(result.currentPage || 1);
+        setTotalPages(result.pagination?.pages || result.totalPages || 1);
+        setCurrentPage(result.pagination?.page || result.currentPage || 1);
         return result;
       } else {
         setError(result.error);

@@ -22,6 +22,7 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const PostJobPage = lazy(() => import('./pages/PostJobPage'));
+const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
 
 // Layout
 import MainLayout from './layouts/MainLayout';
@@ -75,6 +76,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<MainLayout><PageWrapper><HomePage /></PageWrapper></MainLayout>} />
         <Route path="/jobs" element={<MainLayout><PageWrapper><JobListingPage /></PageWrapper></MainLayout>} />
         <Route path="/jobs/:jobId" element={<MainLayout><PageWrapper><JobDetailPage /></PageWrapper></MainLayout>} />
+        <Route path="/experiences" element={<MainLayout><PageWrapper><ExperiencesPage /></PageWrapper></MainLayout>} />
 
         {/* Protected routes */}
         <Route
@@ -145,7 +147,7 @@ function App() {
               <SocketProvider>
                 <ChatProvider>
                   <ToastContainer position="top-right" autoClose={3000} />
-                  <Suspense fallback={<div className="loading-spinner" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontSize: '1.2rem', color: '#6366f1' }}>Loading...</div>}>
+                  <Suspense fallback={<div className="loading-spinner" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontSize: '0.95rem', color: 'var(--primary)' }}>Loading...</div>}>
                     <AnimatedRoutes />
                   </Suspense>
                 </ChatProvider>

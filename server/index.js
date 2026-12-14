@@ -3,7 +3,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const http = require('http');
 const { Server } = require('socket.io');
+const path = require('path');
 require('dotenv').config();
+require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const authRoutes = require('./routes/authRoutes');
 const jobRoutes = require('./routes/jobRoutes');
@@ -13,6 +15,9 @@ const chatRoutes = require('./routes/chatRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const interviewRoutes = require('./routes/interviewRoutes'); // Added
 const parseRoutes = require('./routes/parseRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const experienceRoutes = require('./routes/experienceRoutes');
+const aiRoutes = require('./routes/aiRoutes');
 
 const app = express();
 const server = http.createServer(app);
@@ -56,6 +61,9 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/interviews', interviewRoutes); // Added
 app.use('/api/parse', parseRoutes);
+app.use('/api/reports', reportRoutes);
+app.use('/api/experiences', experienceRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Socket.io Connection Logic
 io.on('connection', (socket) => {
