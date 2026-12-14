@@ -59,22 +59,6 @@ export const authAPI = {
             return { success: false, error: error.response?.data?.message || 'Registration failed' };
         }
     },
-    forgotPassword: async (email) => {
-        try {
-            const data = await API.post('/auth/forgot-password', { email });
-            return { success: true, message: data.message };
-        } catch (error) {
-            return { success: false, error: error.response?.data?.message || 'Failed' };
-        }
-    },
-    resetPassword: async (token, password) => {
-        try {
-            const data = await API.post(`/auth/reset-password/${token}`, { password });
-            return { success: true, message: data.message };
-        } catch (error) {
-            return { success: false, error: error.response?.data?.message || 'Failed' };
-        }
-    },
     sendResetOtp: async (email) => {
         try {
             const data = await API.post('/auth/forgot-password-otp', { email });

@@ -59,32 +59,6 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const forgotPassword = useCallback(async (email) => {
-      setLoading(true);
-      setError(null);
-      try {
-          return await authAPI.forgotPassword(email);
-      } catch (err) {
-          setError('Failed to send reset link');
-          return { success: false, error: 'Failed' };
-      } finally {
-          setLoading(false);
-      }
-  }, []);
-
-  const resetPassword = useCallback(async (token, password) => {
-      setLoading(true);
-      setError(null);
-      try {
-          return await authAPI.resetPassword(token, password);
-      } catch (err) {
-          setError('Failed to reset password');
-          return { success: false, error: 'Failed' };
-      } finally {
-          setLoading(false);
-      }
-  }, []);
-
   const sendResetOtp = useCallback(async (email) => {
       setLoading(true);
       setError(null);
@@ -152,8 +126,6 @@ export function AuthProvider({ children }) {
     error,
     login,
     register,
-    forgotPassword,
-    resetPassword,
     sendResetOtp,
     verifyResetOtp,
     resetPasswordWithOtp,

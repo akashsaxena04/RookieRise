@@ -20,7 +20,6 @@ const RecruiterDashboardPage = lazy(() => import('./pages/RecruiterDashboardPage
 const ChatPage = lazy(() => import('./pages/ChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
-const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
 const PostJobPage = lazy(() => import('./pages/PostJobPage'));
 const ExperiencesPage = lazy(() => import('./pages/ExperiencesPage'));
 
@@ -72,7 +71,6 @@ function AnimatedRoutes() {
         <Route path="/login" element={<PageWrapper><LoginPage /></PageWrapper>} />
         <Route path="/register" element={<PageWrapper><RegisterPage /></PageWrapper>} />
         <Route path="/forgot-password" element={<PageWrapper><ForgotPasswordPage /></PageWrapper>} />
-        <Route path="/reset-password/:token" element={<PageWrapper><ResetPasswordPage /></PageWrapper>} />
         <Route path="/" element={<MainLayout><PageWrapper><HomePage /></PageWrapper></MainLayout>} />
         <Route path="/jobs" element={<MainLayout><PageWrapper><JobListingPage /></PageWrapper></MainLayout>} />
         <Route path="/jobs/:jobId" element={<MainLayout><PageWrapper><JobDetailPage /></PageWrapper></MainLayout>} />

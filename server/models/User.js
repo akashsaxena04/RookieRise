@@ -31,9 +31,7 @@ const userSchema = new mongoose.Schema({
   website: { type: String },
   companySize: { type: String },
 
-  // Password Reset
-  resetPasswordToken: String,
-  resetPasswordExpire: Date,
+  // Password Reset (6-digit Email OTP)
   resetOtpHash: String,
   resetOtpExpire: Date,
   resetOtpAttempts: { type: Number, default: 0 },

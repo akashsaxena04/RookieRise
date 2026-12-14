@@ -41,7 +41,7 @@
 * **Rookie Workspace:** One-click apply with custom pitch drafting, saved jobs bookmarking, real-time application status tracking, and personal profile/resume management.
 * **Recruiter Workspace & ATS:** Post/edit/delete listings, review applicant match scores and resumes, update pipeline statuses, and schedule/manage candidate interviews (`/api/interviews`).
 * **Real-Time Chat & Notifications:** Bidirectional instant messaging and live status alerts powered by **Socket.IO** (`/api/chat`, `/api/notifications`).
-* **OTP-Based Password Recovery:** 6-digit email OTP verification and password reset flow backed by **Nodemailer (Gmail SMTP)**, plus legacy reset-token link support.
+* **OTP-Based Password Recovery:** 6-digit email OTP verification and password reset flow backed by **Nodemailer (Gmail SMTP)**.
 
 ### Security & Production Hardening
 * **Rate Limiting (`express-rate-limit`):** Tiered limits protecting sensitive endpoints:
@@ -105,7 +105,7 @@ All backend routes are prefixed with `/api`:
 
 | Prefix | Purpose |
 | :--- | :--- |
-| `/api/auth` | Registration, login, JWT issuance, Gmail OTP & reset-token password recovery |
+| `/api/auth` | Registration, login, JWT issuance, and Gmail 6-digit OTP password recovery |
 | `/api/jobs` | Public job search/browse, recruiter CRUD, save/unsave jobs, semantic match & risk scoring |
 | `/api/applications` | Submit applications, rookie/recruiter pipeline tracking, status updates |
 | `/api/users` | Profile read/update, resume/avatar uploads, user search |
@@ -129,7 +129,6 @@ Create environment files locally (do **not** commit `.env` files to Git).
 PORT=5000
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
-FRONTEND_URL=http://localhost:3000
 
 # Google Gemini AI (Free Tier compatible)
 GEMINI_API_KEY=your_gemini_api_key
@@ -211,7 +210,7 @@ RookieRise is split into a static SPA frontend on **Vercel** and a containerized
 * **Root Directory:** `server`
 * **Dockerfile Path:** `./Dockerfile`
 * **Docker Build Context Directory:** `.`
-* **Environment Variables:** Add all backend secrets (`MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`, `GEMINI_API_KEY`, `SMTP_*`, `CLOUDINARY_*`, etc.) in the Render **Environment** tab.
+* **Environment Variables:** Add all backend secrets (`MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `SMTP_*`, `CLOUDINARY_*`, etc.) in the Render **Environment** tab.
 * **CORS:** Add your production Vercel URL to `allowedOrigins` in `server/index.js`.
 
 ### Frontend on Vercel
